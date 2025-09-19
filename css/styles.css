@@ -1,0 +1,308 @@
+body{
+    max-width: 1920px;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settingsSection{
+    background-color: transparent;
+    display: flex;
+    position: fixed;
+    z-index: 1;
+    top: 2vw;
+    left: 2vw;
+    border-radius: 1VW;
+    width: 15vw;
+    padding-inline: 1vw;
+    padding-bottom: 1vw;
+}
+
+.animateBorder{
+    animation: border 0.3s ease-in-out forwards
+}
+
+.settingsBtn{
+    margin-top: .2VW;
+    background-color: white;
+    position: absolute;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    border-radius: 50vw;
+    padding: .2vw;
+}
+
+.settingsBtn:hover {
+    animation: animate 500ms ease-in-out normal;
+}
+
+.colorsMenu{
+    display: none;
+    flex-direction: column;
+    margin-top: 3vw;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+.colorsMenu table tr {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.colorsMenu.show table tr {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.colorsMenu.show table tr:nth-child(1) { animation-delay: .3s; }
+.colorsMenu.show table tr:nth-child(2) { animation-delay: .4s; }
+.colorsMenu.show table tr:nth-child(3) { animation-delay: .5s; }
+.colorsMenu.show table tr:nth-child(4) { animation-delay: .6s; }
+.colorsMenu.show table tr:nth-child(5) { animation-delay: .7s; }
+.colorsMenu.show table tr:nth-child(6) { animation-delay: .8s; }
+
+.colorsMenu input{
+    width: 2vw;
+    height: 2vw;
+    border: none;
+    border-radius: 50%;
+    margin-bottom: .5vw\;
+}
+
+.colorsMenu input::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.colorsMenu input::-webkit-color-swatch-wrapper {
+    border: .1vw solid black;
+    border-radius: 50%;
+    padding: 0;
+}
+
+p{
+    padding: 0;
+    margin: 0;
+}
+
+.content{
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 1.5vw;
+    padding-top: 5vw;
+    padding-bottom: 2vw;
+    border-radius: 2vw;
+    box-shadow:0 0 1vw .4vw rgba(0,0,0,0.5);
+}
+
+table button{
+    width: 5vw;
+    height: 5vw;
+    border-radius: 50vw;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
+}
+
+table button:active{
+    opacity: 50%;
+}
+
+.displayGrid{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.displayGrid input{
+    background-color: transparent;
+    text-align: right;
+    width: 21vw;
+    height: 4vw;
+    font-size: 4vw;
+    outline: none;
+    border: none;
+    color: white;
+}
+
+.displayGrid input::placeholder{
+    color: white;
+}
+
+#displayMath{
+    font-size: 1.5vw; 
+    opacity: 60%; 
+    cursor: pointer;
+    transition: .5s;
+}
+
+#displayMath:active{
+    opacity: 30%;
+}
+
+#historyBtn{
+    position: relative;
+    background-color: transparent;
+    color: goldenrod;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    bottom: 3vw;
+    left: -9vw;
+    transition: .2s;
+}
+
+#historyBtn:active{
+    opacity: 50%;
+}
+
+.numeric{
+    background-color: rgb(59, 59, 59);
+    font-size: 2vw;
+}
+
+.operator{
+    background-color: goldenrod;
+    font-size: 2.5vw;
+}
+
+.interation{
+    font-size: 2.5vw;
+}
+
+.backspaceImg{
+    font-size: 3vw !important;
+}
+
+.historySection{
+    background-color: rgb(26, 26, 26);
+    position: relative;
+    display: none;
+    z-index: 10;
+    overflow: hidden;
+    box-sizing: border-box;
+    bottom: 27vw;
+    margin-bottom: -27vw;
+    max-width: 100%;
+    max-height: 100%;
+    height: 27vw;
+    font-size: 1.5vw;
+    border-bottom-left-radius: 2vw;
+    border-bottom-right-radius: 2vw;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.listItem{
+    display: block;
+    padding-block: 1vw;
+    border-bottom: .1vw solid rgba(128, 128, 128, 0.5);
+}
+
+.operation{
+    opacity: 50%;
+    font-size: 1.2vw;
+    font-family: sans-serif;
+    margin-block: .5vw;
+}
+
+.result{
+    font-family: sans-serif;
+}
+
+.historyListBtn{
+    background-color: rgb(44, 44, 44);
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 1vw;
+    height: 3vw;
+}
+
+.historyListBtn button{
+    background-color: transparent;
+    border: none;
+    font-size: 1vw;
+    font-weight: bold;
+    cursor: pointer;
+    height: 2vw;
+    transition: .2s;
+}
+
+.historyListBtn button:active{
+    opacity: 50%;
+}
+
+#historyList a{
+    cursor: pointer;
+    transition: .5s;
+}
+
+#historyList a:active{
+    background-color: rgba(255, 255, 255, 0.65);
+}
+
+#historyList{
+    overflow-y: scroll;
+    padding-inline: 1vw;
+}
+
+#historyList::-webkit-scrollbar {
+    width: 0.5vw;
+}
+
+#historyList::-webkit-scrollbar-thumb {
+    background-color: gray;
+}
+
+#historyList::-webkit-scrollbar-track{
+    background-color: transparent;
+}
+
+.visibleHistory{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@keyframes animate{
+    0%{
+        transform: rotateZ(-120deg);
+    }
+}
+
+@keyframes border{
+    from{
+        box-shadow:0 0 0vw 0vw rgba(0,0,0,0.5);
+    }
+    to{
+        box-shadow:0 0 .8vw .4vw rgba(0,0,0,0.5);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

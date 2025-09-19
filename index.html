@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/calculator.js" defer></script>
+    <script src="js/history.js" defer></script>
+    <script src="js/colorsSettings.js" defer></script>
+    <title>Calculadora</title>
+</head>
+<body onload="renderHistory()">
+    <main>
+        <div class="settingsSection">
+            <button class="settingsBtn" onclick="showColorSettings()"><span class="material-symbols-outlined" style="font-size: 2.5vw;">settings</span></button>
+            <div class="colorsMenu">
+                <table>
+                    <tr>
+                        <td><p>Cor de fundo</p></td>
+                        <td><input type="color" name="background" id="background_color"></td>
+                    </tr>
+                    <tr>
+                        <td><p>Cor da calculadora</p></td>
+                        <td><input type="color" name="backgroundCalculator" id="backgroundCalculator_color"></td>
+                    </tr>
+                    <tr>
+                        <td>Cor dos botões de interação</td>
+                        <td><input type="color" name="interationBtn" id="interationBtn_color"></td>
+                    </tr>
+                    <tr>
+                        <td>Cor dos botõs de operação</td>
+                        <TD><input type="color" name="operationBtn" id="operationBtn_color"></TD>
+                    </tr>
+                    <tr>
+                        <td>Cor dos botõs numéricos</td>
+                        <td><input type="color" name="numericBtn" id="numericBtn_color"></td>
+                    </tr>
+                    <tr>
+                        <td>Cor das letras</td>
+                        <td><input type="color" name="lyrics" id="lyrics_color"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="content">
+            <button id="historyBtn" onclick="showHistory()"><span class="material-symbols-outlined" style="font-size: 2.5vw;">format_list_bulleted</span></button>
+            <div class="displayGrid">
+                <input type="text" id="displayMath" onclick="lastOperation()" readonly>
+                <input type="text" id="display" placeholder="0" readonly>
+            </div>
+            <table>
+                <tr>
+                    <td><button class="interation" onclick="clearDisplay()" id="cleaner">C</button></td>                
+                    <td><button class="interation" onclick="invertValue()">+/-</button></td>                
+                    <td><button class="interation" onclick="getValue('%')">%</button></td>                
+                    <td><button class="operator" onclick="getValue('/')">÷</button></td>                
+                </tr>
+                <tr>
+                    <td><button class="numeric" onclick="getValue(7)">7</button></td>                
+                    <td><button class="numeric" onclick="getValue(8)">8</button></td>                
+                    <td><button class="numeric" onclick="getValue(9)">9</button></td>                
+                    <td><button class="operator" onclick="getValue('*')">x</button></td>                
+                </tr>
+                <tr>
+                    <td><button class="numeric" onclick="getValue(4)">4</button></td>                
+                    <td><button class="numeric" onclick="getValue(5)">5</button></td>                
+                    <td><button class="numeric" onclick="getValue(6)">6</button></td>                
+                    <td><button class="operator" onclick="getValue('-')">-</button></td>                
+                </tr>
+                <tr>
+                    <td><button class="numeric" onclick="getValue(1)">1</button></td>                
+                    <td><button class="numeric" onclick="getValue(2)">2</button></td>                
+                    <td><button class="numeric" onclick="getValue(3)">3</button></td>                
+                    <td><button class="operator" onclick="getValue('+')">+</button></td>                
+                </tr>
+                <tr>
+                    <td colspan="2"><button class="numeric" style="width: 100%;" onclick="getValue(0)">0</button></td>                
+                    <td><button class="numeric" onclick="getValue('.')">,</button></td>                
+                    <td><button class="operator" onclick="resultOperation()">=</button></td>                
+                </tr>
+            </table>
+        </div>
+        <div class="historySection">
+            <div id="historyList"></div>
+            <div class="historyListBtn">
+                <button class="cleanHystoryBtn" onclick="clearHistory()">Limpar</button> 
+                <button class="okHistoryBtn" onclick="showHistory()">OK</button>
+            </div>           
+        </div>
+    </main>
+</body>
+</html>
